@@ -58,7 +58,7 @@ function playgame(playerMove) {
 
   updateScoreElement();
 
-  document.querySelector('.js-result').innerHTML = `Computer choses : ${computerMove}, so ${result}`;
+  document.querySelector('.js-result').innerHTML = `The computer chose: ${computerMove}, so ${result}`;
   document.querySelector('.js-moves').innerHTML = `You ${playerMove} - ${computerMove} Computer`;
 }
 
