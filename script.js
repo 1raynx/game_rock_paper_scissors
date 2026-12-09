@@ -14,7 +14,10 @@ function playgame(playerMove) {
     score.ties=0;
     localStorage.removeItem('score');
     updateScoreElement();
-    result = 'You restart the score'
+    document.querySelector('.js-result').innerHTML='You restarted the score';
+    document.querySelector('.js-moves').innerHTML='';
+    document.querySelector('.js-log').innerHTML='';
+    return;
   }
 
   if (playerMove === 'Rock') {
