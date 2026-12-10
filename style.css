@@ -1,0 +1,22 @@
+body{
+  font-family: Arial;
+}
+
+
+
+.button{
+  cursor: pointer;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: none;
+
+}
+
+.restart-button{
+  color: red;
+  background-color: gray;
+  cursor: pointer;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: none;
+}
