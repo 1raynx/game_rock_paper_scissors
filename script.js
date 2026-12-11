@@ -1,3 +1,30 @@
+const yesButton = document.querySelector('.Yes-game');
+const noButton = document.querySelector('.No-game');
+const gameContainer = document.querySelector('.hide-show');
+const noContainer = document.querySelector('.No');
+
+function setGameChoice(wantsToPlay) {
+  if (wantsToPlay) {
+    gameContainer.style.display = 'block';
+    noContainer.style.display = 'none';
+    noContainer.innerHTML = '';
+    
+  }else {
+    gameContainer.style.display = 'none';
+    noContainer.style.display = 'block';
+    noContainer.innerHTML =
+      '<p class="no-text"><strong>THEN FUCK OFF</strong></p><img src="fuck off.jpeg" alt="fuck off">';
+  }
+}
+
+yesButton.addEventListener('click', () => {
+  setGameChoice(true);
+});
+
+noButton.addEventListener('click', () => {
+  setGameChoice(false);
+});
+
 let score = JSON.parse(localStorage.getItem('score')) || {
   wins: 0,
   loses: 0,
@@ -7,16 +34,16 @@ let score = JSON.parse(localStorage.getItem('score')) || {
 function playgame(playerMove) {
   const computerMove = pickComputerMove();
   let result = '';
-    
-  if (playerMove === 'restart'){
-    score.wins =0;
-    score.loses=0;
-    score.ties=0;
+
+  if (playerMove === 'restart') {
+    score.wins = 0;
+    score.loses = 0;
+    score.ties = 0;
     localStorage.removeItem('score');
     updateScoreElement();
-    document.querySelector('.js-result').innerHTML='You restarted the score';
-    document.querySelector('.js-moves').innerHTML='';
-    document.querySelector('.js-log').innerHTML='';
+    document.querySelector('.js-result').innerHTML = 'You restarted the score';
+    document.querySelector('.js-moves').innerHTML = '';
+    document.querySelector('.js-log').innerHTML = '';
     return;
   }
 
@@ -46,19 +73,24 @@ function playgame(playerMove) {
     }
   }
 
+  let resultImge = '';
   if (result === 'You win') {
     score.wins += 1;
+    resultImge = '<img src="happy win.jpeg" alt="lol">';
   } else if (result === 'You lost') {
     score.loses += 1;
+    resultImge = '<img src="sad lose.jpeg" alt="sad">';
   } else if (result === "It's tie") {
     score.ties += 1;
+    resultImge = '<img src="tie tied.jpeg" alt="moger">';
   }
 
   localStorage.setItem('score', JSON.stringify(score));
 
   updateScoreElement();
 
-  document.querySelector('.js-result').innerHTML = `The computer chose: ${computerMove}, so ${result}`;
+  document.querySelector('.js-result').innerHTML =
+    `The computer chose: ${computerMove}, so ${result}<br>${resultImge}`;
   document.querySelector('.js-moves').innerHTML = `You ${playerMove} - ${computerMove} Computer`;
 }
 
